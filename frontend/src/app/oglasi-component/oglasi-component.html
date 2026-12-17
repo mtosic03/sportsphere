@@ -1,0 +1,116 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Pronalazenje saigraca</h2>
+
+    <div class="card mb-4">
+        <div class="card-header">Objavi oglas "trazim saigrace"</div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Sport:</label>
+                        <select class="form-select" name="sport" [(ngModel)]="sport">
+                            <option value="">-- izaberi --</option>
+                            @for(s of sportovi; track s.naziv){
+                                <option [value]="s.naziv">{{s.naziv}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Grad:</label>
+                        <input type='text' class="form-control" name='grad' [(ngModel)]='grad'>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Datum:</label>
+                        <input type="date" class="form-control" name="datum" [(ngModel)]="datum">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Od (sat):</label>
+                        <input type="number" class="form-control" name="od" [(ngModel)]="od" min="0" max="23">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Do (sat):</label>
+                        <input type="number" class="form-control" name="doSat" [(ngModel)]="doSat" min="1" max="24">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Nedostaje igraca:</label>
+                        <input type="number" class="form-control" name="broj_igraca" [(ngModel)]="broj_igraca" min="1">
+                    </div>
+                </div>
+                <input type='button' class="btn btn-primary" value='Objavi oglas' (click)='objavi()'>
+            </form>
+            @if(poruka != ''){
+                <div class="alert alert-danger mt-3">{{poruka}}</div>
+            }
+            @if(uspeh != ''){
+                <div class="alert alert-success mt-3">{{uspeh}}</div>
+            }
+        </div>
+    </div>
+
+    <h4>Aktivni oglasi</h4>
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Autor</th>
+            <th>Sport</th>
+            <th>Grad</th>
+            <th>Datum</th>
+            <th>Termin</th>
+            <th>Nedostaje igraca</th>
+            <th>Prihvaceno</th>
+            <th>Akcije</th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(oglas of oglasi; track oglas._id){
+            <tr>
+                <td>{{oglas.autor}}</td>
+                <td>{{oglas.sport}}</td>
+                <td>{{oglas.grad}}</td>
+                <td>{{oglas.datum}}</td>
+                <td>{{oglas.od}}:00 - {{oglas.do}}:00</td>
+                <td>{{oglas.broj_igraca}}</td>
+                <td>{{brojPrihvacenih(oglas)}} / {{oglas.broj_igraca}}</td>
+                <td>
+                    @if(oglas.autor != korisnik.kor_ime && !vecPrijavljen(oglas)){
+                        <button class="btn btn-sm btn-primary" (click)="posaljiZahtev(oglas)">Posalji zahtev</button>
+                    }
+                    @if(oglas.autor != korisnik.kor_ime && vecPrijavljen(oglas)){
+                        <span class="text-muted">Zahtev poslat</span>
+                    }
+                    @if(oglas.autor == korisnik.kor_ime){
+                        <button class="btn btn-sm btn-warning" (click)="zatvori(oglas)">Zatvori oglas</button>
+                    }
+                </td>
+            </tr>
+            @if(oglas.autor == korisnik.kor_ime && oglas.prijave.length > 0){
+                <tr>
+                    <td colspan="8">
+                        <b>Zahtevi za pridruzivanje:</b>
+                        <table class="table table-sm mb-0">
+                            <tbody>
+                            @for(prijava of oglas.prijave; track prijava.kor_ime){
+                                <tr>
+                                    <td>{{prijava.kor_ime}}</td>
+                                    <td>{{prijava.status}}</td>
+                                    <td>
+                                        @if(prijava.status == 'na cekanju'){
+                                            <button class="btn btn-sm btn-success me-1" (click)="odgovori(oglas, prijava.kor_ime, 'prihvati')">Prihvati</button>
+                                            <button class="btn btn-sm btn-danger" (click)="odgovori(oglas, prijava.kor_ime, 'odbij')">Odbij</button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>
+
+<app-footer-component></app-footer-component>

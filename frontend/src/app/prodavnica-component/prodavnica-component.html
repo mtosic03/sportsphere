@@ -1,0 +1,83 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Prodavnica opreme</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="mb-3">
+                <label class="form-label">Vrsta sporta:</label>
+                <select class="form-select" style="max-width: 300px" name="filterSport" [(ngModel)]="filterSport">
+                    <option value="">-- svi sportovi --</option>
+                    @for(s of sportovi; track s.naziv){
+                        <option [value]="s.naziv">{{s.naziv}}</option>
+                    }
+                </select>
+            </div>
+            <div class="row">
+                @for(artikal of filtrirano(); track artikal.naziv){
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <img [src]="uploadsUri + artikal.slika" class="card-img-top" style="height: 150px; object-fit: cover">
+                            <div class="card-body">
+                                <h6 class="card-title">{{artikal.naziv}}</h6>
+                                <p class="mb-1">Sport: {{artikal.sport}}</p>
+                                <p class="mb-1"><b>{{artikal.cena}} din</b></p>
+                                @if(artikal.zalihe > 0){
+                                    <p class="mb-2 text-success">Na stanju: {{artikal.zalihe}}</p>
+                                    <input type="number" class="form-control form-control-sm mb-2" style="width: 80px" min="1" [max]="artikal.zalihe" [(ngModel)]="kolicine[artikal.naziv]" [name]="'kolicina' + artikal.naziv" placeholder="1">
+                                    <button class="btn btn-sm btn-primary" (click)="dodajUKorpu(artikal)">Dodaj u korpu</button>
+                                }
+                                @else {
+                                    <p class="text-danger">Nema na zalihama</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Korpa</div>
+                <div class="card-body">
+                    @if(korpa.length == 0){
+                        <p>Korpa je prazna.</p>
+                    }
+                    @else {
+                        <table class="table table-sm">
+                            <thead>
+                            <tr>
+                                <th>Artikal</th>
+                                <th>Kol.</th>
+                                <th>Cena</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @for(stavka of korpa; track stavka.naziv){
+                                <tr>
+                                    <td>{{stavka.naziv}}</td>
+                                    <td>{{stavka.kolicina}}</td>
+                                    <td>{{stavka.kolicina * stavka.cena}} din</td>
+                                    <td><button class="btn btn-sm btn-outline-danger" (click)="ukloni(stavka)">X</button></td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                        <p><b>Ukupno: {{ukupno()}} din</b></p>
+                        <button class="btn btn-success" (click)="naruci()">Naruci</button>
+                    }
+                    @if(poruka != ''){
+                        <div class="alert alert-danger mt-3">{{poruka}}</div>
+                    }
+                    @if(uspeh != ''){
+                        <div class="alert alert-success mt-3">{{uspeh}}</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer-component></app-footer-component>

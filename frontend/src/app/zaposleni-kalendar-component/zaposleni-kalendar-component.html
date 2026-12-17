@@ -1,0 +1,78 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Kalendar zaposlenog</h2>
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">Objekat:</label>
+            <select class="form-select" name="izabraniObjekat" [(ngModel)]="izabraniObjekat" (change)="ucitajObjekat()">
+                @for(objekat of objekti; track objekat.naziv){
+                    <option [value]="objekat.naziv">{{objekat.naziv}}</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Teren/hala:</label>
+            <select class="form-select" name="izabraniTeren" [(ngModel)]="izabraniTeren">
+                @for(teren of objekat.tereni; track teren.naziv){
+                    <option [value]="teren.naziv">{{teren.naziv}} ({{teren.tip}})</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button class="btn btn-outline-secondary btn-sm me-2" (click)="prethodnaNedelja()">&lt; Prethodna nedelja</button>
+            <button class="btn btn-outline-secondary btn-sm" (click)="sledecaNedelja()">Sledeca nedelja &gt;</button>
+        </div>
+    </div>
+
+    @if(mozeDrag()){
+        <div class="alert alert-info">U zatvorenim halama i dvoranama mozete prevlacenjem (drag-and-drop) pomerati termine na slobodna polja.</div>
+    }
+    @else {
+        <div class="alert alert-warning">Pomeranje termina prevlacenjem je moguce samo u zatvorenim halama i dvoranama. Izaberite zatvoreni teren ili dvoranu iz padajuce liste.</div>
+    }
+    @if(poruka != ''){
+        <div class="alert alert-danger">{{poruka}}</div>
+    }
+
+    <div class="table-responsive" cdkDropListGroup>
+        <table class="table table-bordered text-center align-middle">
+            <thead>
+            <tr>
+                <th style="width: 80px">Vreme</th>
+                @for(dan of dani; track dan.datum){
+                    <th>{{dan.naziv}}<br>{{dan.prikaz}}</th>
+                }
+            </tr>
+            </thead>
+            <tbody>
+            @for(sat of sati; track sat){
+                <tr>
+                    <td><b>{{sat}}:00</b></td>
+                    @for(dan of dani; track dan.datum){
+                        <td cdkDropList [cdkDropListData]="{datum: dan.datum, sat: sat}" (cdkDropListDropped)="prevuci($event)" style="height: 45px; min-width: 110px" [class]="pokriven(dan.datum, sat) ? 'table-secondary' : ''">
+                            @if(terminZa(dan.datum, sat); as termin){
+                                <div cdkDrag [cdkDragData]="termin" [cdkDragDisabled]="!mozeDrag()"
+                                    [class]="termin.tip == 'trening' ? 'p-1 rounded text-white bg-primary' : 'p-1 rounded text-white bg-success'"
+                                    [style.cursor]="mozeDrag() ? 'grab' : 'default'"
+                                    style="font-size: 12px">
+                                    {{termin.tip == 'trening' ? 'Trening' : 'Rezervacija'}}<br>
+                                    {{termin.od}}:00-{{termin.do}}:00<br>
+                                    {{termin.kor_ime}}
+                                </div>
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <p>
+        <span class="badge bg-success">Rezervacija</span>
+        <span class="badge bg-primary">Trening</span>
+        <span class="badge bg-secondary">Nastavak termina</span>
+    </p>
+</div>
+
+<app-footer-component></app-footer-component>

@@ -1,0 +1,123 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">Registracija</div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Tip korisnika:</label>
+                            <select class="form-select" name="tip" [(ngModel)]="tip">
+                                <option value="sportista">Sportista</option>
+                                <option value="zaposleni">Zaposleni u sportskom objektu</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Korisnicko ime:</label>
+                                <input type='text' class="form-control" name='kor_ime' [(ngModel)]='kor_ime'>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Mejl:</label>
+                                <input type='text' class="form-control" name='mejl' [(ngModel)]='mejl'>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Lozinka:</label>
+                                <input type='password' class="form-control" name='lozinka' [(ngModel)]='lozinka'>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ponovljena lozinka:</label>
+                                <input type='password' class="form-control" name='lozinka2' [(ngModel)]='lozinka2'>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ime:</label>
+                                <input type='text' class="form-control" name='ime' [(ngModel)]='ime'>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prezime:</label>
+                                <input type='text' class="form-control" name='prezime' [(ngModel)]='prezime'>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kontakt telefon:</label>
+                            <input type='text' class="form-control" name='telefon' [(ngModel)]='telefon'>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Omiljeni sportovi (najvise 5):</label>
+                            <br>
+                            @for(sport of sportovi; track sport.naziv){
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" [checked]="izabraniSportovi.includes(sport.naziv)" (change)="promeniSport(sport.naziv)">
+                                    <label class="form-check-label">{{sport.naziv}}</label>
+                                </div>
+                            }
+                        </div>
+
+                        @if(tip == 'zaposleni'){
+                            <hr>
+                            <h5>Podaci o sportskom objektu</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Naziv objekta:</label>
+                                    <input type='text' class="form-control" name='naziv_objekta' [(ngModel)]='naziv_objekta'>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Adresa sedista:</label>
+                                    <input type='text' class="form-control" name='adresa_sedista' [(ngModel)]='adresa_sedista'>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Maticni broj (8 cifara):</label>
+                                    <input type='text' class="form-control" name='maticni_broj' [(ngModel)]='maticni_broj'>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">PIB (9 cifara):</label>
+                                    <input type='text' class="form-control" name='pib' [(ngModel)]='pib'>
+                                </div>
+                            </div>
+                        }
+
+                        <hr>
+                        <h5>Profilna slika</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Otpremite fotografiju (PNG/JPG):</label>
+                            <input type="file" class="form-control" accept=".png,.jpg,.jpeg" (change)="izaberiSliku($event)">
+                        </div>
+                        <div class="mb-3">
+                            <input type="button" class="btn btn-secondary" value="Generisi avatar" (click)="generisiAvatar()">
+                            @if(avatarUrl != ''){
+                                <div class="mt-2">
+                                    <img [src]="avatarUrl" width="128" height="128" class="border rounded">
+                                    <br>
+                                    <input type="button" class="btn btn-outline-primary mt-2" value="Sacuvaj kao profilnu sliku" (click)="sacuvajAvatar()">
+                                </div>
+                            }
+                            @if(porukaAvatar != ''){
+                                <div class="alert alert-info mt-2">{{porukaAvatar}}</div>
+                            }
+                        </div>
+                        <p class="text-muted">Ako ne dodate sliku niti generisete avatar, dobicete podrazumevanu sliku.</p>
+
+                        <input type='button' class="btn btn-primary" value='Registruj se' (click)='registruj()'>
+                    </form>
+                    @if(poruka != ''){
+                        <div class="alert alert-danger mt-3">{{poruka}}</div>
+                    }
+                    @if(uspeh != ''){
+                        <div class="alert alert-success mt-3">{{uspeh}}</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer-component></app-footer-component>

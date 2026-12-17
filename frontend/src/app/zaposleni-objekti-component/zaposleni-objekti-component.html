@@ -1,0 +1,239 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Moji objekti</h2>
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Grad</th>
+            <th>Cena po satu</th>
+            <th>Radno vreme</th>
+            <th>Dozvoljeni nedolasci</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(objekat of objekti; track objekat.naziv){
+            <tr>
+                <td>{{objekat.naziv}}</td>
+                <td>{{objekat.grad}}</td>
+                <td>{{objekat.cena_po_satu}} din</td>
+                <td>{{objekat.radno_od}}:00 - {{objekat.radno_do}}:00</td>
+                <td>{{objekat.broj_kaznenih}}</td>
+                <td>{{objekat.status}}</td>
+                <td><button class="btn btn-sm btn-primary" (click)="izaberi(objekat)">Azuriraj</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @if(izabraniObjekat){
+        <div class="card mb-4">
+            <div class="card-header">Azuriranje objekta: {{izabraniObjekat.naziv}}</div>
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Cena po satu:</label>
+                            <input type="number" class="form-control" name="izmenaCena" [(ngModel)]="izmenaCena">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Radno vreme od:</label>
+                            <input type="number" class="form-control" name="izmenaOd" [(ngModel)]="izmenaOd" min="0" max="23">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Radno vreme do:</label>
+                            <input type="number" class="form-control" name="izmenaDo" [(ngModel)]="izmenaDo" min="1" max="24">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Nedolazaka pre blokade:</label>
+                            <input type="number" class="form-control" name="izmenaKazneni" [(ngModel)]="izmenaKazneni" min="1">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Opis:</label>
+                        <textarea class="form-control" rows="2" name="izmenaOpis" [(ngModel)]="izmenaOpis"></textarea>
+                    </div>
+                    <input type='button' class="btn btn-primary" value='Sacuvaj izmene' (click)='sacuvajIzmene()'>
+                </form>
+                <hr>
+                <h6>Dodaj novi teren/halu/dvoranu</h6>
+                <form>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Naziv:</label>
+                            <input type='text' class="form-control" name='ntNaziv' [(ngModel)]='noviTeren.naziv'>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Tip:</label>
+                            <select class="form-select" name="ntTip" [(ngModel)]="noviTeren.tip">
+                                <option value="otvoreni">Otvoreni teren</option>
+                                <option value="zatvoreni">Zatvorena hala</option>
+                                <option value="dvorana">Dvorana</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Kapacitet:</label>
+                            <input type="number" class="form-control" name="ntKapacitet" [(ngModel)]="noviTeren.kapacitet" min="1">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Sport:</label>
+                            <select class="form-select" name="ntSport" [(ngModel)]="noviTeren.sport">
+                                @for(s of sportovi; track s.naziv){
+                                    <option [value]="s.naziv">{{s.naziv}}</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Opis opreme (do 300):</label>
+                            <input type='text' class="form-control" name='ntOpis' [(ngModel)]='noviTeren.opis_opreme' maxlength="300">
+                        </div>
+                    </div>
+                    <input type='button' class="btn btn-secondary" value='Dodaj teren' (click)='dodajNoviTeren()'>
+                </form>
+                @if(porukaIzmena != ''){
+                    <div class="alert alert-danger mt-3">{{porukaIzmena}}</div>
+                }
+                @if(uspehIzmena != ''){
+                    <div class="alert alert-success mt-3">{{uspehIzmena}}</div>
+                }
+            </div>
+        </div>
+    }
+
+    <h4>Dodavanje novog objekta</h4>
+    <div class="card mb-4">
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Naziv objekta:</label>
+                        <input type='text' class="form-control" name='naziv' [(ngModel)]='naziv'>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Grad:</label>
+                        <input type='text' class="form-control" name='grad' [(ngModel)]='grad'>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Adresa:</label>
+                        <input type='text' class="form-control" name='adresa' [(ngModel)]='adresa'>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Cena po satu:</label>
+                        <input type="number" class="form-control" name="cena_po_satu" [(ngModel)]="cena_po_satu">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Radno od:</label>
+                        <input type="number" class="form-control" name="radno_od" [(ngModel)]="radno_od" min="0" max="23">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Radno do:</label>
+                        <input type="number" class="form-control" name="radno_do" [(ngModel)]="radno_do" min="1" max="24">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Nedolazaka pre blokade:</label>
+                        <input type="number" class="form-control" name="broj_kaznenih" [(ngModel)]="broj_kaznenih" min="1">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Lat:</label>
+                        <input type="number" class="form-control" name="lat" [(ngModel)]="lat">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Lng:</label>
+                        <input type="number" class="form-control" name="lng" [(ngModel)]="lng">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Opis:</label>
+                    <textarea class="form-control" rows="2" name="opis" [(ngModel)]="opis"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Sportovi:</label>
+                    <br>
+                    @for(sport of sportovi; track sport.naziv){
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" [checked]="izabraniSportovi.includes(sport.naziv)" (change)="promeniSport(sport.naziv)">
+                            <label class="form-check-label">{{sport.naziv}}</label>
+                        </div>
+                    }
+                </div>
+
+                <h6>Tereni/hale/dvorane (obavezan bar jedan otvoreni teren sa najmanje 4 mesta)</h6>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Naziv:</label>
+                        <input type='text' class="form-control" name='terenNaziv' [(ngModel)]='terenNaziv'>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Tip:</label>
+                        <select class="form-select" name="terenTip" [(ngModel)]="terenTip">
+                            <option value="otvoreni">Otvoreni teren</option>
+                            <option value="zatvoreni">Zatvorena hala</option>
+                            <option value="dvorana">Dvorana</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Kapacitet:</label>
+                        <input type="number" class="form-control" name="terenKapacitet" [(ngModel)]="terenKapacitet" min="1">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Sport:</label>
+                        <select class="form-select" name="terenSport" [(ngModel)]="terenSport">
+                            <option value="">-- izaberi --</option>
+                            @for(s of sportovi; track s.naziv){
+                                <option [value]="s.naziv">{{s.naziv}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Opis opreme (do 300):</label>
+                        <input type='text' class="form-control" name='terenOpis' [(ngModel)]='terenOpis' maxlength="300">
+                    </div>
+                </div>
+                <input type='button' class="btn btn-secondary mb-3" value='Dodaj teren u listu' (click)='dodajTerenUListu()'>
+
+                @if(tereni.length > 0){
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                        <tr>
+                            <th>Naziv</th>
+                            <th>Tip</th>
+                            <th>Kapacitet</th>
+                            <th>Sport</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @for(teren of tereni; track teren.naziv){
+                            <tr>
+                                <td>{{teren.naziv}}</td>
+                                <td>{{teren.tip}}</td>
+                                <td>{{teren.kapacitet}}</td>
+                                <td>{{teren.sport}}</td>
+                                <td><button class="btn btn-sm btn-outline-danger" (click)="ukloniTeren(teren)">Ukloni</button></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+
+                <input type='button' class="btn btn-primary" value='Dodaj objekat' (click)='dodajObjekat()'>
+            </form>
+            <hr>
+            <h6>Dodavanje objekta preko JSON fajla</h6>
+            <input type="file" class="form-control" style="max-width: 400px" accept=".json" (change)="ucitajJson($event)">
+            @if(poruka != ''){
+                <div class="alert alert-danger mt-3">{{poruka}}</div>
+            }
+            @if(uspeh != ''){
+                <div class="alert alert-success mt-3">{{uspeh}}</div>
+            }
+        </div>
+    </div>
+</div>
+
+<app-footer-component></app-footer-component>

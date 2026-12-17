@@ -1,0 +1,37 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Statistika</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Broj odigranih/rezervisanih termina po sportu</div>
+                <div class="card-body">
+                    <canvas id="grafSportovi"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Mesecni pregled aktivnosti</div>
+                <div class="card-body">
+                    <canvas id="grafMeseci"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card text-center">
+                <div class="card-header">Ukupna potrosnja na opremu (svi sportisti)</div>
+                <div class="card-body">
+                    <h2>{{ukupnaPotrosnja}} din</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer-component></app-footer-component>

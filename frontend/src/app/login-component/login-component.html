@@ -1,0 +1,23 @@
+<div class="card">
+    <div class="card-header">Prijava na sistem</div>
+    <div class="card-body">
+        <form>
+            <div class="mb-3">
+                <label class="form-label">Korisnicko ime:</label>
+                <input type='text' class="form-control" name='kor_ime' [(ngModel)]='kor_ime'>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Lozinka:</label>
+                <input type='password' class="form-control" name='lozinka' [(ngModel)]='lozinka'>
+            </div>
+            <input type='button' class="btn btn-primary" value='Prijava' (click)='prijavaNaSistem()'>
+        </form>
+        <br>
+        <a routerLink="/zaboravljena-lozinka">Zaboravili ste lozinku?</a>
+        <br>
+        <a routerLink="/registracija">Nemate nalog? Registrujte se</a>
+        @if(poruka != ''){
+            <div class="alert alert-danger mt-3">{{poruka}}</div>
+        }
+    </div>
+</div>

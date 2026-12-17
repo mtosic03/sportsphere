@@ -1,0 +1,86 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Pretraga sportskih objekata</h2>
+    <div class="card mb-4">
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Naziv objekta:</label>
+                        <input type='text' class="form-control" name='naziv' [(ngModel)]='naziv'>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Grad:</label>
+                        <select multiple class="form-select" name="izabraniGradovi" [(ngModel)]="izabraniGradovi">
+                            @for(grad of gradovi; track grad){
+                                <option [value]="grad">{{grad}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Sport:</label>
+                        <select class="form-select" name="sport" [(ngModel)]="sport">
+                            <option value="">-- svi sportovi --</option>
+                            @for(s of sportovi; track s.naziv){
+                                <option [value]="s.naziv">{{s.naziv}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Tip terena:</label>
+                        <select class="form-select" name="tip_terena" [(ngModel)]="tip_terena">
+                            <option value="">-- svi --</option>
+                            <option value="otvoreni">Otvoreni</option>
+                            <option value="zatvoreni">Zatvoreni</option>
+                        </select>
+                    </div>
+                </div>
+                @if(ulogovanSportista){
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="samoDanas" [(ngModel)]="samoDanas">
+                        <label class="form-check-label">Samo slobodni termini danas</label>
+                    </div>
+                }
+                <input type='button' class="btn btn-primary" value='Pretrazi' (click)='pretrazi()'>
+            </form>
+        </div>
+    </div>
+
+    @if(pretrazeno){
+        <h4>Rezultati pretrage ({{rezultati.length}})</h4>
+        @if(rezultati.length == 0){
+            <p>Nema objekata koji odgovaraju pretrazi.</p>
+        }
+        @else {
+            <table class="table table-striped table-bordered">
+                <thead>
+                <tr>
+                    <th style="cursor: pointer" (click)="sortiraj('naziv')">Naziv{{strelica('naziv')}}</th>
+                    <th style="cursor: pointer" (click)="sortiraj('grad')">Grad{{strelica('grad')}}</th>
+                    <th>Adresa</th>
+                    <th style="cursor: pointer" (click)="sortiraj('sportovi')">Sportovi{{strelica('sportovi')}}</th>
+                    <th>Cena po satu</th>
+                    <th>Svidjanja</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @for(objekat of rezultati; track objekat.naziv){
+                    <tr>
+                        <td>{{objekat.naziv}}</td>
+                        <td>{{objekat.grad}}</td>
+                        <td>{{objekat.adresa}}</td>
+                        <td>{{objekat.sportovi.join(", ")}}</td>
+                        <td>{{objekat.cena_po_satu}} din</td>
+                        <td>{{objekat.lajkovi}}</td>
+                        <td><button class="btn btn-sm btn-primary" (click)="detalji(objekat.naziv)">Detalji</button></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    }
+</div>
+
+<app-footer-component></app-footer-component>

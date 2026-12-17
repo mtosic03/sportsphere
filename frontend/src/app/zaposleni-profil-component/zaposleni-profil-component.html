@@ -1,0 +1,83 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Profil zaposlenog</h2>
+    <div class="row">
+        <div class="col-md-3 text-center">
+            <img [src]="uploadsUri + korisnik.slika" class="img-fluid rounded border" style="max-width: 200px">
+            <p class="mt-2"><b>{{korisnik.kor_ime}}</b></p>
+            <p>{{korisnik.naziv_objekta}}<br>
+            <small class="text-muted">MB: {{korisnik.maticni_broj}} | PIB: {{korisnik.pib}}</small></p>
+        </div>
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">Licni podaci</div>
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Korisnicko ime (ne moze se menjati):</label>
+                                <input type='text' class="form-control" [value]="korisnik.kor_ime" disabled>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Mejl:</label>
+                                <input type='text' class="form-control" name='mejl' [(ngModel)]='mejl'>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Ime:</label>
+                                <input type='text' class="form-control" name='ime' [(ngModel)]='ime'>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Prezime:</label>
+                                <input type='text' class="form-control" name='prezime' [(ngModel)]='prezime'>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Telefon:</label>
+                                <input type='text' class="form-control" name='telefon' [(ngModel)]='telefon'>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nova profilna slika (PNG/JPG):</label>
+                            <input type="file" class="form-control" accept=".png,.jpg,.jpeg" (change)="izaberiSliku($event)">
+                        </div>
+                        <input type='button' class="btn btn-primary" value='Sacuvaj izmene' (click)='azuriraj()'>
+                    </form>
+                    @if(poruka != ''){
+                        <div class="alert alert-danger mt-3">{{poruka}}</div>
+                    }
+                    @if(uspeh != ''){
+                        <div class="alert alert-success mt-3">{{uspeh}}</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mt-4">Objekti koje vodim</h4>
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Grad</th>
+            <th>Vrste sportova</th>
+            <th>Elementi (tereni/hale/dvorane)</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(objekat of objekti; track objekat.naziv){
+            <tr>
+                <td>{{objekat.naziv}}</td>
+                <td>{{objekat.grad}}</td>
+                <td>{{objekat.sportovi.join(", ")}}</td>
+                <td>{{nazivTerena(objekat)}}</td>
+                <td>{{objekat.status}}</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<app-footer-component></app-footer-component>

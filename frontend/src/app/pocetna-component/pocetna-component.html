@@ -1,0 +1,69 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <div class="hero p-4 rounded text-center">
+        <h1>Dobro dosli na SportSphere Hub</h1>
+        <p class="lead">Sistem za rezervisanje terena i hala, zakazivanje treninga, kupovinu opreme i pronalazenje saigraca.</p>
+        <h4>Trenutno aktivnih sportskih objekata: <span class="badge">{{brojAktivnih}}</span></h4>
+    </div>
+
+    <div class="row mt-4 justify-content-center">
+        <div class="col-md-8">
+            <h3>TOP 3 najbolje ocenjena objekta</h3>
+            <table class="table table-striped table-bordered">
+                <thead>
+                <tr>
+                    <th>Naziv</th>
+                    <th>Grad</th>
+                    <th>Svidjanja</th>
+                    <th>Nesvidjanja</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @for(objekat of topTri; track objekat.naziv){
+                    <tr>
+                        <td>{{objekat.naziv}}</td>
+                        <td>{{objekat.grad}}</td>
+                        <td>{{objekat.lajkovi}}</td>
+                        <td>{{objekat.dislajkovi}}</td>
+                        <td><button class="btn btn-sm btn-primary" (click)="detalji(objekat.naziv)">Detalji</button></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+
+            <h3>Aktuelne promocije</h3>
+            @if(promocije.length == 0){
+                <p>Trenutno nema aktuelnih promocija.</p>
+            }
+            <div class="row">
+                @for(promocija of promocije; track promocija.naziv){
+                    <div class="col-md-4">
+                        <div class="card mb-3">
+                            <div class="card-header bg-warning">{{promocija.naziv}}</div>
+                            <div class="card-body">
+                                <p>Objekat: {{promocija.objekat}}</p>
+                                <p>Sport: {{promocija.sport}}</p>
+                                <p>Vazi od {{promocija.od}} do {{promocija.do}}</p>
+                                @if(promocija.procenat > 0){
+                                    <p><b>Popust: {{promocija.procenat}}%</b></p>
+                                }
+                                @else {
+                                    <p><b>Popust: {{promocija.fiksno}} din</b></p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        @if(!ulogovan){
+            <div class="col-md-4">
+                <app-login-component></app-login-component>
+            </div>
+        }
+    </div>
+</div>
+
+<app-footer-component></app-footer-component>

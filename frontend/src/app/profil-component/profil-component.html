@@ -1,0 +1,183 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Moj profil</h2>
+    <div class="row">
+        <div class="col-md-3 text-center">
+            <img [src]="uploadsUri + korisnik.slika" class="img-fluid rounded border" style="max-width: 200px">
+            <p class="mt-2"><b>{{korisnik.kor_ime}}</b></p>
+        </div>
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">Licni podaci</div>
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Korisnicko ime (ne moze se menjati):</label>
+                                <input type='text' class="form-control" [value]="korisnik.kor_ime" disabled>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Mejl:</label>
+                                <input type='text' class="form-control" name='mejl' [(ngModel)]='mejl'>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Ime:</label>
+                                <input type='text' class="form-control" name='ime' [(ngModel)]='ime'>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Prezime:</label>
+                                <input type='text' class="form-control" name='prezime' [(ngModel)]='prezime'>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Telefon:</label>
+                                <input type='text' class="form-control" name='telefon' [(ngModel)]='telefon'>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Omiljeni sportovi (najvise 5):</label>
+                            <br>
+                            @for(sport of sportovi; track sport.naziv){
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" [checked]="izabraniSportovi.includes(sport.naziv)" (change)="promeniSport(sport.naziv)">
+                                    <label class="form-check-label">{{sport.naziv}}</label>
+                                </div>
+                            }
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nova profilna slika (PNG/JPG):</label>
+                            <input type="file" class="form-control" accept=".png,.jpg,.jpeg" (change)="izaberiSliku($event)">
+                        </div>
+                        <input type='button' class="btn btn-primary" value='Sacuvaj izmene' (click)='azuriraj()'>
+                    </form>
+                    @if(poruka != ''){
+                        <div class="alert alert-danger mt-3">{{poruka}}</div>
+                    }
+                    @if(uspeh != ''){
+                        <div class="alert alert-success mt-3">{{uspeh}}</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mt-4">Moje rezervacije terena i hala</h4>
+    @if(porukaRez != ''){
+        <div class="alert alert-danger">{{porukaRez}}</div>
+    }
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th style="cursor: pointer" (click)="sortiraj('objekat')">Objekat{{strelica('objekat')}}</th>
+            <th style="cursor: pointer" (click)="sortiraj('grad')">Grad{{strelica('grad')}}</th>
+            <th style="cursor: pointer" (click)="sortiraj('teren')">Teren/hala{{strelica('teren')}}</th>
+            <th style="cursor: pointer" (click)="sortiraj('sport')">Sport{{strelica('sport')}}</th>
+            <th style="cursor: pointer" (click)="sortiraj('datum')">Datum{{strelica('datum')}}</th>
+            <th style="cursor: pointer" (click)="sortiraj('od')">Interval{{strelica('od')}}</th>
+            <th style="cursor: pointer" (click)="sortiraj('status')">Status{{strelica('status')}}</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(rez of rezervacije; track $index){
+            <tr>
+                <td>{{rez.objekat}}</td>
+                <td>{{rez.grad}}</td>
+                <td>{{rez.teren}}</td>
+                <td>{{rez.sport}}</td>
+                <td>{{rez.datum}}</td>
+                <td>{{rez.od}}:00 - {{rez.do}}:00</td>
+                <td>{{rez.status}}</td>
+                <td>
+                    @if(mozeOtkaz(rez)){
+                        <button class="btn btn-sm btn-danger" (click)="otkazi(rez)">Otkazi</button>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <h4 class="mt-4">Moji treninzi</h4>
+    @if(porukaTrening != ''){
+        <div class="alert alert-info">{{porukaTrening}}</div>
+    }
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Trener</th>
+            <th>Objekat</th>
+            <th>Sport</th>
+            <th>Teren</th>
+            <th>Datum</th>
+            <th>Interval</th>
+            <th>Status</th>
+            <th>Ocena</th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(trening of treninzi; track $index){
+            <tr>
+                <td>{{trening.trener}}</td>
+                <td>{{trening.objekat}}</td>
+                <td>{{trening.sport}}</td>
+                <td>{{trening.teren}}</td>
+                <td>{{trening.datum}}</td>
+                <td>{{trening.od}}:00 - {{trening.do}}:00</td>
+                <td>{{trening.status}}</td>
+                <td>
+                    @if(trening.status == 'odrzan'){
+                        <select class="form-select form-select-sm d-inline-block" style="width: 70px" [(ngModel)]="ocene[trening.trener_id]" [name]="'ocena' + $index">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <button class="btn btn-sm btn-outline-primary ms-1" (click)="oceni(trening)">Oceni</button>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <h4 class="mt-4">Moje porudzbine</h4>
+    @if(porukaPor != ''){
+        <div class="alert alert-danger">{{porukaPor}}</div>
+    }
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Datum</th>
+            <th>Stavke</th>
+            <th>Ukupno</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(porudzbina of porudzbine; track porudzbina._id){
+            <tr>
+                <td>{{porudzbina.datum}}</td>
+                <td>
+                    @for(stavka of porudzbina.stavke; track $index){
+                        {{stavka.naziv}} x{{stavka.kolicina}} ({{stavka.cena}} din)<br>
+                    }
+                </td>
+                <td>{{porudzbina.ukupno}} din</td>
+                <td>{{porudzbina.status}}</td>
+                <td>
+                    @if(mozeOtkazPorudzbine(porudzbina)){
+                        <button class="btn btn-sm btn-danger" (click)="otkaziPorudzbinu(porudzbina)">Otkazi</button>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<app-footer-component></app-footer-component>

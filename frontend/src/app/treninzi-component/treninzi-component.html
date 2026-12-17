@@ -1,0 +1,112 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Individualni treninzi</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Objekat:</label>
+                        <select class="form-select" name="filterObjekat" [(ngModel)]="filterObjekat">
+                            <option value="">-- svi objekti --</option>
+                            @for(objekat of objekti; track objekat.naziv){
+                                <option [value]="objekat.naziv">{{objekat.naziv}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Sport:</label>
+                        <select class="form-select" name="filterSport" [(ngModel)]="filterSport">
+                            <option value="">-- svi sportovi --</option>
+                            @for(s of sportovi; track s.naziv){
+                                <option [value]="s.naziv">{{s.naziv}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <input type='button' class="btn btn-primary" value='Prikazi trenere' (click)='pretrazi()'>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h4>Treneri</h4>
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Ime i prezime</th>
+            <th>Objekat</th>
+            <th>Sport</th>
+            <th>Specijalizacija</th>
+            <th>Prosecna ocena</th>
+            <th>Cena po satu</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(trener of treneri; track trener._id){
+            <tr>
+                <td>{{trener.ime}} {{trener.prezime}}</td>
+                <td>{{trener.objekat}}</td>
+                <td>{{trener.sport}}</td>
+                <td>{{trener.specijalizacija}}</td>
+                <td>{{trener.prosecna_ocena}}</td>
+                <td>{{trener.cena_po_satu}} din</td>
+                <td><button class="btn btn-sm btn-primary" (click)="izaberi(trener)">Zakazi trening</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @if(izabraniTrener){
+        <div class="card mb-4">
+            <div class="card-header">Zakazivanje treninga kod: {{izabraniTrener.ime}} {{izabraniTrener.prezime}} ({{izabraniTrener.objekat}})</div>
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Teren/hala:</label>
+                            <select class="form-select" name="formTeren" [(ngModel)]="formTeren">
+                                @for(teren of tereni; track teren.naziv){
+                                    <option [value]="teren.naziv">{{teren.naziv}}</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Datum:</label>
+                            <input type="date" class="form-control" name="formDatum" [(ngModel)]="formDatum">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Od:</label>
+                            <select class="form-select" name="formOd" [(ngModel)]="formOd">
+                                @for(sat of satiObjekta; track sat){
+                                    <option [ngValue]="sat">{{sat}}:00</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Do:</label>
+                            <select class="form-select" name="formDo" [(ngModel)]="formDo">
+                                @for(sat of satiObjekta; track sat){
+                                    <option [ngValue]="sat + 1">{{sat + 1}}:00</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <input type='button' class="btn btn-primary" value='Zakazi' (click)='zakazi()'>
+                </form>
+                @if(poruka != ''){
+                    <div class="alert alert-danger mt-3">{{poruka}}</div>
+                }
+                @if(uspeh != ''){
+                    <div class="alert alert-success mt-3">{{uspeh}}</div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<app-footer-component></app-footer-component>

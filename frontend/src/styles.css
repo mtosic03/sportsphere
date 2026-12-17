@@ -1,0 +1,112 @@
+/* You can add global styles to this file, and also import other style files */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f3f5f8;
+}
+
+app-root > *:not(router-outlet) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+app-footer-component {
+    margin-top: auto;
+}
+
+.bg-primary {
+    background-color: #22395c !important;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #17263f, #2c4a7c) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+h2, h3 {
+    font-weight: 600;
+    border-left: 6px solid #f4772e;
+    padding-left: 12px;
+}
+
+h4 {
+    font-weight: 600;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.btn-primary {
+    background-color: #f4772e;
+    border-color: #f4772e;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #d95f1a;
+    border-color: #d95f1a;
+}
+
+.btn-outline-primary {
+    color: #d95f1a;
+    border-color: #f4772e;
+}
+
+.btn-outline-primary:hover {
+    background-color: #f4772e;
+    border-color: #f4772e;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(34, 57, 92, 0.08);
+}
+
+.card-header {
+    background-color: #fdf1e7;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.card.h-100 {
+    transition: transform 0.15s;
+}
+
+.card.h-100:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(34, 57, 92, 0.15);
+}
+
+.table thead th {
+    background-color: #22395c;
+    color: white;
+}
+
+a {
+    color: #d95f1a;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #f4772e;
+    box-shadow: 0 0 0 0.2rem rgba(244, 119, 46, 0.2);
+}
+
+.hero {
+    background: linear-gradient(120deg, #17263f, #2c4a7c);
+    color: white;
+}
+
+.hero .badge {
+    background-color: #f4772e !important;
+    font-size: 18px;
+}
+
+.bg-dark {
+    background-color: #17263f !important;
+}

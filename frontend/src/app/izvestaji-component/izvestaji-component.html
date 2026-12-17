@@ -1,0 +1,114 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Mesecni izvestaji</h2>
+
+    <div class="card mb-4">
+        <div class="card-header">Popunjenost terena (% po resursu)</div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Objekat:</label>
+                        <select class="form-select" name="izabraniObjekat" [(ngModel)]="izabraniObjekat">
+                            @for(objekat of objekti; track objekat.naziv){
+                                <option [value]="objekat.naziv">{{objekat.naziv}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Mesec:</label>
+                        <select class="form-select" name="mesec" [(ngModel)]="mesec">
+                            @for(m of meseci; track m){
+                                <option [ngValue]="m">{{m}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Godina:</label>
+                        <input type="number" class="form-control" name="godina" [(ngModel)]="godina">
+                    </div>
+                    <div class="col-md-2 mb-3 d-flex align-items-end">
+                        <input type='button' class="btn btn-primary" value='Prikazi' (click)='prikaziPopunjenost()'>
+                    </div>
+                </div>
+            </form>
+            @if(prikazanoPop){
+                <table class="table table-striped table-bordered">
+                    <thead>
+                    <tr>
+                        <th>Teren/hala</th>
+                        <th>Tip</th>
+                        <th>Zauzeto sati</th>
+                        <th>Popunjenost (%)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @for(red of popunjenost; track red.teren){
+                        <tr>
+                            <td>{{red.teren}}</td>
+                            <td>{{red.tip}}</td>
+                            <td>{{red.zauzeto}} h</td>
+                            <td>{{red.procenat}} %</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                <button class="btn btn-success" (click)="pdfPopunjenost()">Preuzmi PDF</button>
+            }
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">Promet opreme za izabrani mesec</div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Mesec:</label>
+                        <select class="form-select" name="mesecPromet" [(ngModel)]="mesecPromet">
+                            @for(m of meseci; track m){
+                                <option [ngValue]="m">{{m}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Godina:</label>
+                        <input type="number" class="form-control" name="godinaPromet" [(ngModel)]="godinaPromet">
+                    </div>
+                    <div class="col-md-2 mb-3 d-flex align-items-end">
+                        <input type='button' class="btn btn-primary" value='Prikazi' (click)='prikaziPromet()'>
+                    </div>
+                </div>
+            </form>
+            @if(promet){
+                <table class="table table-striped table-bordered">
+                    <thead>
+                    <tr>
+                        <th>Artikal</th>
+                        <th>Prodato komada</th>
+                        <th>Promet</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @for(stavka of promet.stavke; track stavka.naziv){
+                        <tr>
+                            <td>{{stavka.naziv}}</td>
+                            <td>{{stavka.kolicina}}</td>
+                            <td>{{stavka.ukupno}} din</td>
+                        </tr>
+                    }
+                    <tr class="table-dark">
+                        <td><b>UKUPNO</b></td>
+                        <td></td>
+                        <td><b>{{promet.ukupno}} din</b></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <button class="btn btn-success" (click)="pdfPromet()">Preuzmi PDF</button>
+            }
+        </div>
+    </div>
+</div>
+
+<app-footer-component></app-footer-component>

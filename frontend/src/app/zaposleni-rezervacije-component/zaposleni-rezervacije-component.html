@@ -1,0 +1,48 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Rezervacije i treninzi</h2>
+    <p>Dugmad "Potvrdi" i "Odjavi" su dostupna do 10 minuta po pocetku termina.</p>
+    @if(poruka != ''){
+        <div class="alert alert-danger">{{poruka}}</div>
+    }
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Objekat</th>
+            <th>Teren/hala</th>
+            <th>Sport</th>
+            <th>Korisnik</th>
+            <th>Datum</th>
+            <th>Interval</th>
+            <th>Vrsta</th>
+            <th>Trener</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(rez of rezervacije; track $index){
+            <tr>
+                <td>{{rez.objekat}}</td>
+                <td>{{rez.teren}}</td>
+                <td>{{rez.sport}}</td>
+                <td>{{rez.kor_ime}}</td>
+                <td>{{rez.datum}}</td>
+                <td>{{rez.od}}:00 - {{rez.do}}:00</td>
+                <td>{{rez.tip}}</td>
+                <td>{{rez.trener}}</td>
+                <td>{{rez.status}}</td>
+                <td>
+                    @if(vidiDugmad(rez)){
+                        <button class="btn btn-sm btn-success me-1" (click)="odgovori(rez, 'dosao')">Potvrdi</button>
+                        <button class="btn btn-sm btn-danger" (click)="odgovori(rez, 'nedolazak')">Odjavi</button>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<app-footer-component></app-footer-component>

@@ -1,0 +1,29 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header bg-dark text-white">Prijava administratora</div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Korisnicko ime:</label>
+                            <input type='text' class="form-control" name='kor_ime' [(ngModel)]='kor_ime'>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Lozinka:</label>
+                            <input type='password' class="form-control" name='lozinka' [(ngModel)]='lozinka'>
+                        </div>
+                        <input type='button' class="btn btn-dark" value='Prijava' (click)='prijavaNaSistem()'>
+                    </form>
+                    @if(poruka != ''){
+                        <div class="alert alert-danger mt-3">{{poruka}}</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer-component></app-footer-component>

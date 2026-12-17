@@ -1,0 +1,185 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    @if(ucitano){
+        <h2>{{objekat.naziv}}</h2>
+        <p>
+            <b>Grad:</b> {{objekat.grad}} | <b>Adresa:</b> {{objekat.adresa}} |
+            <span class="badge bg-success">Svidjanja: {{lajkovi}}</span>
+            <span class="badge bg-danger">Nesvidjanja: {{dislajkovi}}</span>
+        </p>
+        @if(ulogovanSportista){
+            <p>{{objekat.opis}}</p>
+            <button class="btn btn-sm btn-outline-success me-2" (click)="reaguj('lajk')">Svidja mi se</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="reaguj('dislajk')">Ne svidja mi se</button>
+        }
+
+        <h4 class="mt-4">Tereni i hale</h4>
+        <table class="table table-striped table-bordered">
+            <thead>
+            <tr>
+                <th>Naziv</th>
+                <th>Tip</th>
+                <th>Sport</th>
+                <th>Kapacitet</th>
+                <th>Oprema</th>
+                <th>Cena po satu</th>
+            </tr>
+            </thead>
+            <tbody>
+            @for(teren of objekat.tereni; track teren.naziv){
+                <tr>
+                    <td>{{teren.naziv}}</td>
+                    <td>{{teren.tip}}</td>
+                    <td>{{teren.sport}}</td>
+                    <td>{{teren.kapacitet}}</td>
+                    <td>{{teren.opis_opreme}}</td>
+                    <td>{{objekat.cena_po_satu}} din</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        <h4>Galerija</h4>
+        <div class="row mb-4">
+            @for(slika of objekat.galerija; track slika){
+                <div class="col-md-3 mb-2">
+                    <img [src]="uploadsUri + slika" class="img-fluid rounded border">
+                </div>
+            }
+        </div>
+
+        @if(ulogovanSportista){
+            <h4>Lokacija</h4>
+            <div id="mapa" style="height: 300px" class="mb-4 border rounded"></div>
+
+            <h4>Rezervacija termina - {{objekat.tereni[izabraniTerenIndex].naziv}}</h4>
+            <div class="d-flex justify-content-between mb-2">
+                <div>
+                    <button class="btn btn-outline-secondary btn-sm me-2" (click)="prethodniTeren()">&lt; Prethodni teren</button>
+                    <button class="btn btn-outline-secondary btn-sm" (click)="sledeciTeren()">Sledeci teren &gt;</button>
+                </div>
+                <div>
+                    <button class="btn btn-outline-secondary btn-sm me-2" (click)="prethodnaNedelja()">&lt; Prethodna nedelja</button>
+                    <b>{{dani[0].prikaz}} - {{dani[6].prikaz}}</b>
+                    <button class="btn btn-outline-secondary btn-sm ms-2" (click)="sledecaNedelja()">Sledeca nedelja &gt;</button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead>
+                    <tr>
+                        <th>Vreme</th>
+                        @for(dan of dani; track dan.datum){
+                            <th>{{dan.naziv}}<br>{{dan.prikaz}}</th>
+                        }
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @for(sat of sati; track sat){
+                        <tr>
+                            <td><b>{{sat}}:00</b></td>
+                            @for(dan of dani; track dan.datum){
+                                <td [class]="boja(dan.datum, sat)" style="cursor: pointer" (click)="klikNaTermin(dan.datum, sat)"></td>
+                            }
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                <span class="badge text-dark border" style="background-color: #d1e7dd">Slobodno</span>
+                <span class="badge text-dark border" style="background-color: #f8d7da">Zauzeto</span>
+                <span class="badge text-dark border" style="background-color: #cfe2ff">Vas izbor</span>
+                <span class="badge text-dark border" style="background-color: #cff4fc">Vasa rezervacija</span>
+                - kliknite na slobodan termin da biste ga izabrali
+            </p>
+
+            <div class="card mb-4">
+                <div class="card-header">Forma za rezervaciju</div>
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Teren/hala:</label>
+                                <select class="form-select" name="formTeren" [(ngModel)]="formTeren">
+                                    @for(teren of objekat.tereni; track teren.naziv){
+                                        <option [value]="teren.naziv">{{teren.naziv}}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Datum:</label>
+                                <input type="date" class="form-control" name="formDatum" [(ngModel)]="formDatum">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Od:</label>
+                                <select class="form-select" name="formOd" [(ngModel)]="formOd">
+                                    @for(sat of sati; track sat){
+                                        <option [ngValue]="sat">{{sat}}:00</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Do:</label>
+                                <select class="form-select" name="formDo" [(ngModel)]="formDo">
+                                    @for(sat of sati; track sat){
+                                        <option [ngValue]="sat + 1">{{sat + 1}}:00</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <input type='button' class="btn btn-primary" value='Rezervisi' (click)='rezervisi()'>
+                    </form>
+                    @if(porukaRez != ''){
+                        <div class="alert alert-danger mt-3">{{porukaRez}}</div>
+                    }
+                    @if(uspehRez != ''){
+                        <div class="alert alert-success mt-3">{{uspehRez}}</div>
+                    }
+                </div>
+            </div>
+        }
+
+        <h4>Poslednjih 5 komentara</h4>
+        @if(poslednjiKomentari.length == 0){
+            <p>Jos uvek nema komentara.</p>
+        }
+        <table class="table table-bordered">
+            <tbody>
+            @for(komentar of poslednjiKomentari; track $index){
+                <tr [class]="komentar.kor_ime == korisnik.kor_ime ? 'table-warning' : ''">
+                    <td>
+                        <b>{{komentar.kor_ime}}</b>
+                        <small class="text-muted"> ({{komentar.datum}})</small>
+                        <br>
+                        {{komentar.tekst}}
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        @if(ulogovanSportista){
+            <div class="card mb-4">
+                <div class="card-header">Ostavite komentar</div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="3" name="komentarTekst" [(ngModel)]="komentarTekst"></textarea>
+                        </div>
+                        <input type='button' class="btn btn-primary" value='Posalji' (click)='posaljiKomentar()'>
+                    </form>
+                    @if(porukaKomentar != ''){
+                        <div class="alert alert-danger mt-3">{{porukaKomentar}}</div>
+                    }
+                </div>
+            </div>
+        }
+    }
+    @else {
+        <p>Ucitavanje...</p>
+    }
+</div>
+
+<app-footer-component></app-footer-component>

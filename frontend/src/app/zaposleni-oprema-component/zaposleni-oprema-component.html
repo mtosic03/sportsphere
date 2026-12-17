@@ -1,0 +1,193 @@
+<app-header-component></app-header-component>
+
+<div class="container mt-4">
+    <h2>Promocije i oprema</h2>
+
+    <h4 class="mt-3">Promocije</h4>
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Objekat:</label>
+                <select class="form-select" style="max-width: 300px" name="izabraniObjekat" [(ngModel)]="izabraniObjekat" (change)="ucitajPromocije()">
+                    @for(objekat of objekti; track objekat.naziv){
+                        <option [value]="objekat.naziv">{{objekat.naziv}}</option>
+                    }
+                </select>
+            </div>
+            <table class="table table-sm table-bordered">
+                <thead>
+                <tr>
+                    <th>Naziv</th>
+                    <th>Od</th>
+                    <th>Do</th>
+                    <th>Procenat</th>
+                    <th>Fiksni popust</th>
+                    <th>Sport</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @for(p of promocije; track p.naziv){
+                    <tr>
+                        <td>{{p.naziv}}</td>
+                        <td>{{p.od}}</td>
+                        <td>{{p.do}}</td>
+                        <td>{{p.procenat}}%</td>
+                        <td>{{p.fiksno}} din</td>
+                        <td>{{p.sport}}</td>
+                        <td><button class="btn btn-sm btn-primary" (click)="izmeniPromociju(p)">Izmeni</button></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <h6>{{izmenaPromocije ? 'Izmena promocije: ' + promocija.naziv : 'Nova promocija'}}</h6>
+            <form>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Naziv:</label>
+                        <input type='text' class="form-control" name='pNaziv' [(ngModel)]='promocija.naziv' [disabled]="izmenaPromocije">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Od:</label>
+                        <input type="date" class="form-control" name="pOd" [(ngModel)]="promocija.od">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Do:</label>
+                        <input type="date" class="form-control" name="pDo" [(ngModel)]="promocija.do">
+                    </div>
+                    <div class="col-md-1 mb-3">
+                        <label class="form-label">%:</label>
+                        <input type="number" class="form-control" name="pProcenat" [(ngModel)]="promocija.procenat" min="0">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Fiksno (din):</label>
+                        <input type="number" class="form-control" name="pFiksno" [(ngModel)]="promocija.fiksno" min="0">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Sport:</label>
+                        <select class="form-select" name="pSport" [(ngModel)]="promocija.sport">
+                            @for(s of sportovi; track s.naziv){
+                                <option [value]="s.naziv">{{s.naziv}}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <input type='button' class="btn btn-primary" [value]="izmenaPromocije ? 'Sacuvaj izmene' : 'Dodaj promociju'" (click)='sacuvajPromociju()'>
+            </form>
+            @if(porukaPromo != ''){
+                <div class="alert alert-danger mt-3">{{porukaPromo}}</div>
+            }
+            @if(uspehPromo != ''){
+                <div class="alert alert-success mt-3">{{uspehPromo}}</div>
+            }
+        </div>
+    </div>
+
+    <h4>Katalog opreme</h4>
+    <div class="card mb-4">
+        <div class="card-body">
+            <table class="table table-sm table-bordered">
+                <thead>
+                <tr>
+                    <th>Naziv</th>
+                    <th>Sport</th>
+                    <th>Cena</th>
+                    <th>Zalihe</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @for(artikal of katalog; track artikal.naziv){
+                    <tr>
+                        <td>{{artikal.naziv}}</td>
+                        <td>{{artikal.sport}}</td>
+                        <td><input type="number" class="form-control form-control-sm" style="width: 100px" [(ngModel)]="artikal.cena" [name]="'cena' + artikal.naziv"></td>
+                        <td><input type="number" class="form-control form-control-sm" style="width: 80px" [(ngModel)]="artikal.zalihe" [name]="'zalihe' + artikal.naziv"></td>
+                        <td><button class="btn btn-sm btn-primary" (click)="sacuvajOpremu(artikal)">Sacuvaj</button></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <h6>Dodaj novi artikal</h6>
+            <form>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Naziv:</label>
+                        <input type='text' class="form-control" name='oNaziv' [(ngModel)]='novaOprema.naziv'>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Sport:</label>
+                        <select class="form-select" name="oSport" [(ngModel)]="novaOprema.sport">
+                            <option value="">-- izaberi --</option>
+                            @for(s of sportovi; track s.naziv){
+                                <option [value]="s.naziv">{{s.naziv}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Cena:</label>
+                        <input type="number" class="form-control" name="oCena" [(ngModel)]="novaOprema.cena" min="0">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Zalihe:</label>
+                        <input type="number" class="form-control" name="oZalihe" [(ngModel)]="novaOprema.zalihe" min="0">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Slika:</label>
+                        <input type="file" class="form-control" accept=".png,.jpg,.jpeg" (change)="izaberiSliku($event)">
+                    </div>
+                </div>
+                <input type='button' class="btn btn-primary" value='Dodaj artikal' (click)='dodajOpremu()'>
+            </form>
+            @if(porukaOprema != ''){
+                <div class="alert alert-danger mt-3">{{porukaOprema}}</div>
+            }
+            @if(uspehOprema != ''){
+                <div class="alert alert-success mt-3">{{uspehOprema}}</div>
+            }
+        </div>
+    </div>
+
+    <h4>Porudzbine</h4>
+    @if(porukaPor != ''){
+        <div class="alert alert-danger">{{porukaPor}}</div>
+    }
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Korisnik</th>
+            <th>Datum</th>
+            <th>Stavke</th>
+            <th>Ukupno</th>
+            <th>Status</th>
+            <th>Obrada</th>
+        </tr>
+        </thead>
+        <tbody>
+        @for(porudzbina of porudzbine; track porudzbina._id){
+            <tr>
+                <td>{{porudzbina.kor_ime}}</td>
+                <td>{{porudzbina.datum}}</td>
+                <td>
+                    @for(stavka of porudzbina.stavke; track $index){
+                        {{stavka.naziv}} x{{stavka.kolicina}}<br>
+                    }
+                </td>
+                <td>{{porudzbina.ukupno}} din</td>
+                <td>{{porudzbina.status}}</td>
+                <td>
+                    @if(aktivna(porudzbina)){
+                        @if(porudzbina.status == 'naruceno'){
+                            <button class="btn btn-sm btn-primary me-1" (click)="promeniStatus(porudzbina, 'prihvaceno')">Prihvati</button>
+                        }
+                        <button class="btn btn-sm btn-success me-1" (click)="promeniStatus(porudzbina, 'preuzeto')">Preuzeto</button>
+                        <button class="btn btn-sm btn-danger" (click)="promeniStatus(porudzbina, 'otkazano')">Otkazi</button>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<app-footer-component></app-footer-component>
