@@ -1,0 +1,357 @@
+[{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943ca9"
+	},
+	"kor_ime": "jovana",
+	"lozinka": "$2b$10$7j7umor5qbIuEByv66Ej1ertyS4VJQaX/L92NWo2Y3ZbHEuuRNECe",
+	"ime": "Jovana",
+	"prezime": "Jovanovic",
+	"telefon": "0623334445",
+	"mejl": "jovana@gmail.com",
+	"slika": "uploads/jovana.png",
+	"sportovi": [
+		"Kosarka",
+		"Odbojka",
+		"Padel",
+		"Tenis"
+	],
+	"tip": "sportista",
+	"status": "aktivan",
+	"naziv_objekta": "",
+	"adresa_sedista": "",
+	"maticni_broj": "",
+	"pib": "",
+	"reset_token": "",
+	"reset_istice": 1.784915837224E+12,
+	"__v": 1
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943caa"
+	},
+	"kor_ime": "admin",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Aleksandar",
+	"prezime": "Adminovic",
+	"telefon": "0601111111",
+	"mejl": "admin@sportsphere.rs",
+	"slika": "uploads/default.png",
+	"sportovi": [],
+	"tip": "administrator",
+	"status": "aktivan",
+	"naziv_objekta": "",
+	"adresa_sedista": "",
+	"maticni_broj": "",
+	"pib": "",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cab"
+	},
+	"kor_ime": "dragan",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Dragan",
+	"prezime": "Draganovic",
+	"telefon": "0689990001",
+	"mejl": "dragan@scvracar.rs",
+	"slika": "uploads/dragan.png",
+	"sportovi": [
+		"Fudbal"
+	],
+	"tip": "zaposleni",
+	"status": "aktivan",
+	"naziv_objekta": "SC Vracar",
+	"adresa_sedista": "Bulevar kralja Aleksandra 100, Beograd",
+	"maticni_broj": "12345678",
+	"pib": "123456789",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cac"
+	},
+	"kor_ime": "goran",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Goran",
+	"prezime": "Goric",
+	"telefon": "0629876543",
+	"mejl": "goran@olimp.rs",
+	"slika": "uploads/goran.png",
+	"sportovi": [
+		"Odbojka",
+		"Rukomet"
+	],
+	"tip": "zaposleni",
+	"status": "aktivan",
+	"naziv_objekta": "Olimp",
+	"adresa_sedista": "Vozdova 12, Nis",
+	"maticni_broj": "45678901",
+	"pib": "456789123",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cad"
+	},
+	"kor_ime": "ivana",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Ivana",
+	"prezime": "Ivic",
+	"telefon": "0611234567",
+	"mejl": "ivana@padelarena.rs",
+	"slika": "uploads/ivana.png",
+	"sportovi": [
+		"Padel"
+	],
+	"tip": "zaposleni",
+	"status": "aktivan",
+	"naziv_objekta": "Padel Arena",
+	"adresa_sedista": "Bulevar oslobodjenja 55, Novi Sad",
+	"maticni_broj": "34567890",
+	"pib": "345678912",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cae"
+	},
+	"kor_ime": "vlada",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Vladimir",
+	"prezime": "Vladic",
+	"telefon": "0637654321",
+	"mejl": "vlada@fitnespark.rs",
+	"slika": "uploads/vlada.png",
+	"sportovi": [
+		"Fudbal"
+	],
+	"tip": "zaposleni",
+	"status": "na cekanju",
+	"naziv_objekta": "Fitnes Park",
+	"adresa_sedista": "Cara Dusana 5, Beograd",
+	"maticni_broj": "56789012",
+	"pib": "567891234",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943caf"
+	},
+	"kor_ime": "zoran",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Zoran",
+	"prezime": "Zoric",
+	"telefon": "0691112223",
+	"mejl": "zoran@sctas.rs",
+	"slika": "uploads/zoran.png",
+	"sportovi": [
+		"Kosarka"
+	],
+	"tip": "zaposleni",
+	"status": "aktivan",
+	"naziv_objekta": "Sportski centar Tas",
+	"adresa_sedista": "Ilije Garasanina 26, Beograd",
+	"maticni_broj": "23456789",
+	"pib": "234567891",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cb0"
+	},
+	"kor_ime": "marko",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Marko",
+	"prezime": "Markovic",
+	"telefon": "0612223334",
+	"mejl": "marko@gmail.com",
+	"slika": "uploads/marko.png",
+	"sportovi": [
+		"Fudbal",
+		"Tenis",
+		"Kosarka"
+	],
+	"tip": "sportista",
+	"status": "aktivan",
+	"naziv_objekta": "",
+	"adresa_sedista": "",
+	"maticni_broj": "",
+	"pib": "",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cb1"
+	},
+	"kor_ime": "nikola",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Nikola",
+	"prezime": "Nikolic",
+	"telefon": "0634445556",
+	"mejl": "nikola@gmail.com",
+	"slika": "uploads/nikola.png",
+	"sportovi": [
+		"Fudbal"
+	],
+	"tip": "sportista",
+	"status": "aktivan",
+	"naziv_objekta": "",
+	"adresa_sedista": "",
+	"maticni_broj": "",
+	"pib": "",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cb2"
+	},
+	"kor_ime": "milica",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Milica",
+	"prezime": "Milic",
+	"telefon": "0678889990",
+	"mejl": "milica@scvracar.rs",
+	"slika": "uploads/milica.png",
+	"sportovi": [
+		"Tenis"
+	],
+	"tip": "zaposleni",
+	"status": "aktivan",
+	"naziv_objekta": "SC Vracar",
+	"adresa_sedista": "Bulevar kralja Aleksandra 100, Beograd",
+	"maticni_broj": "12345678",
+	"pib": "123456789",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cb3"
+	},
+	"kor_ime": "stefan",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Stefan",
+	"prezime": "Stefanovic",
+	"telefon": "0667778889",
+	"mejl": "stefan@gmail.com",
+	"slika": "uploads/stefan.png",
+	"sportovi": [
+		"Rukomet"
+	],
+	"tip": "sportista",
+	"status": "na cekanju",
+	"naziv_objekta": "",
+	"adresa_sedista": "",
+	"maticni_broj": "",
+	"pib": "",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cb4"
+	},
+	"kor_ime": "ana",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Ana",
+	"prezime": "Anic",
+	"telefon": "0645556667",
+	"mejl": "ana@gmail.com",
+	"slika": "uploads/ana.png",
+	"sportovi": [
+		"Tenis",
+		"Padel"
+	],
+	"tip": "sportista",
+	"status": "aktivan",
+	"naziv_objekta": "",
+	"adresa_sedista": "",
+	"maticni_broj": "",
+	"pib": "",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a5e744b4cc9344bfb943cb5"
+	},
+	"kor_ime": "petar",
+	"lozinka": "$2b$10$tRAKAxdMe9xrERCegbkJKejD88VSw8Qkk7NDIghdJ2fAc0LX9Mv4y",
+	"ime": "Petar",
+	"prezime": "Petrovic",
+	"telefon": "0656667778",
+	"mejl": "petar@gmail.com",
+	"slika": "uploads/petar.png",
+	"sportovi": [
+		"Kosarka",
+		"Padel",
+		"Rukomet"
+	],
+	"tip": "sportista",
+	"status": "aktivan",
+	"naziv_objekta": "",
+	"adresa_sedista": "",
+	"maticni_broj": "",
+	"pib": "",
+	"reset_token": "",
+	"reset_istice": 0
+},
+{
+	"_id": {
+		"$oid": "6a63a110dcacbdc287330bd7"
+	},
+	"kor_ime": "jelica",
+	"lozinka": "$2b$10$P4mta7kjnwKGrwtQh9kNuu5iwyksP5FeNPuk3lKH759w5sro.HXMG",
+	"ime": "Jelica",
+	"prezime": "Cincovic",
+	"telefon": "0641111225",
+	"mejl": "jelica@gmail.com",
+	"slika": "uploads/1784914192659_avatar.png",
+	"sportovi": [
+		"Tenis",
+		"Padel",
+		"Odbojka"
+	],
+	"tip": "sportista",
+	"status": "na cekanju",
+	"naziv_objekta": "",
+	"adresa_sedista": "",
+	"maticni_broj": "",
+	"pib": "",
+	"__v": 0
+},
+{
+	"_id": {
+		"$oid": "6a63a1dddcacbdc287330d3e"
+	},
+	"kor_ime": "drazen",
+	"lozinka": "$2b$10$brUfveJsFKeSMl2hbHwYcOdVt2QKCaWSZ1A6RqiTkgFQ8tnxaDOla",
+	"ime": "Drazen",
+	"prezime": "Draskovic",
+	"telefon": "0641111226",
+	"mejl": "drazen@gmail.com",
+	"slika": "uploads/drazen.png",
+	"sportovi": [
+		"Kosarka",
+		"Padel",
+		"Tenis",
+		"Fudbal"
+	],
+	"tip": "zaposleni",
+	"status": "aktivan",
+	"naziv_objekta": "ETF sport",
+	"adresa_sedista": "Bulevar kralja Aleksandra 73",
+	"maticni_broj": "11111111",
+	"pib": "222222222",
+	"__v": 0
+}]
+

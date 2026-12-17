@@ -1,0 +1,92 @@
+[{
+	"_id": {
+		"$oid": "6a5e744bfd9a3d4d7a10b174"
+	},
+	"naziv": "Kopacke",
+	"sport": "Fudbal",
+	"cena": 8900,
+	"zalihe": 8,
+	"slika": "uploads/kopacke.jpg"
+},
+{
+	"_id": {
+		"$oid": "6a5e744bfd9a3d4d7a10b175"
+	},
+	"naziv": "Teniske loptice (3 kom)",
+	"sport": "Tenis",
+	"cena": 950,
+	"zalihe": 29,
+	"slika": "uploads/loptice_tenis.jpg"
+},
+{
+	"_id": {
+		"$oid": "6a5e744bfd9a3d4d7a10b176"
+	},
+	"naziv": "Kosarkaska lopta",
+	"sport": "Kosarka",
+	"cena": 3200,
+	"zalihe": 10,
+	"slika": "uploads/lopta_kosarka.jpg"
+},
+{
+	"_id": {
+		"$oid": "6a5e744bfd9a3d4d7a10b177"
+	},
+	"naziv": "Odbojkaska lopta",
+	"sport": "Odbojka",
+	"cena": 2800,
+	"zalihe": 10,
+	"slika": "uploads/lopta_odbojka.jpg"
+},
+{
+	"_id": {
+		"$oid": "6a5e744bfd9a3d4d7a10b178"
+	},
+	"naziv": "Padel reket",
+	"sport": "Padel",
+	"cena": 15900,
+	"zalihe": 3,
+	"slika": "uploads/reket_padel.jpg"
+},
+{
+	"_id": {
+		"$oid": "6a5e744bfd9a3d4d7a10b179"
+	},
+	"naziv": "Fudbalska lopta",
+	"sport": "Fudbal",
+	"cena": 2400,
+	"zalihe": 15,
+	"slika": "uploads/lopta_fudbal.jpg"
+},
+{
+	"_id": {
+		"$oid": "6a5e744bfd9a3d4d7a10b17a"
+	},
+	"naziv": "Rukometna lopta",
+	"sport": "Rukomet",
+	"cena": 2600,
+	"zalihe": 0,
+	"slika": "uploads/lopta_rukomet.jpg"
+},
+{
+	"_id": {
+		"$oid": "6a5e744bfd9a3d4d7a10b17b"
+	},
+	"naziv": "Teniski reket",
+	"sport": "Tenis",
+	"cena": 12500,
+	"zalihe": 5,
+	"slika": "uploads/reket_tenis.jpg"
+},
+{
+	"_id": {
+		"$oid": "6a63b492dcacbdc28733396f"
+	},
+	"naziv": "Boks rukavice",
+	"sport": "Boks",
+	"cena": 3000,
+	"zalihe": 30,
+	"slika": "uploads/oprema_default.jpg",
+	"__v": 0
+}]
+

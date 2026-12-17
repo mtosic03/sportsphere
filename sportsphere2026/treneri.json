@@ -1,0 +1,215 @@
+[{
+	"_id": {
+		"$oid": "6a5e744b1a7ed1dae5533e4e"
+	},
+	"ime": "Vera",
+	"prezime": "Kostic",
+	"objekat": "Olimp",
+	"sport": "Odbojka",
+	"specijalizacija": "Tehnika servisa i prijema",
+	"cena_po_satu": 2200,
+	"status": "neaktivan",
+	"ocene": [],
+	"treninzi": []
+},
+{
+	"_id": {
+		"$oid": "6a5e744b1a7ed1dae5533e4f"
+	},
+	"ime": "Sara",
+	"prezime": "Novak",
+	"objekat": "Sportski centar Tas",
+	"sport": "Kosarka",
+	"specijalizacija": "Kondicioni treninzi i dribling",
+	"cena_po_satu": 2800,
+	"status": "aktivan",
+	"ocene": [
+		{
+			"kor_ime": "ana",
+			"ocena": 5
+		}
+	],
+	"treninzi": [
+		{
+			"kor_ime": "ana",
+			"teren": "Hala Tas",
+			"datum": "2026-07-12",
+			"od": 11,
+			"do": 12,
+			"status": "odrzan"
+		},
+		{
+			"kor_ime": "ana",
+			"teren": "Hala Tas",
+			"datum": "2026-07-22",
+			"od": 11,
+			"do": 12,
+			"status": "zakazan"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Hala Tas",
+			"datum": "2026-07-31",
+			"od": 11,
+			"do": 13,
+			"status": "zakazan",
+			"_id": {
+				"$oid": "6a63ac74dcacbdc2873321f3"
+			}
+		},
+		{
+			"kor_ime": "ana",
+			"teren": "Hala Tas",
+			"datum": "2026-07-26",
+			"od": 11,
+			"do": 12,
+			"status": "zakazan"
+		}
+	],
+	"__v": 1
+},
+{
+	"_id": {
+		"$oid": "6a5e744b1a7ed1dae5533e50"
+	},
+	"ime": "Milan",
+	"prezime": "Petrovic",
+	"objekat": "SC Vracar",
+	"sport": "Kosarka",
+	"specijalizacija": "Rad na sutu i tehnici",
+	"cena_po_satu": 2500,
+	"status": "aktivan",
+	"ocene": [
+		{
+			"kor_ime": "marko",
+			"ocena": 4
+		}
+	],
+	"treninzi": [
+		{
+			"kor_ime": "marko",
+			"teren": "Hala 1",
+			"datum": "2026-05-20",
+			"od": 12,
+			"do": 13,
+			"status": "odrzan"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Hala 1",
+			"datum": "2026-07-26",
+			"od": 19,
+			"do": 20,
+			"status": "zakazan"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Hala 1",
+			"datum": "2026-07-26",
+			"od": 10,
+			"do": 11,
+			"status": "zakazan"
+		}
+	]
+},
+{
+	"_id": {
+		"$oid": "6a5e744b1a7ed1dae5533e51"
+	},
+	"ime": "Ivan",
+	"prezime": "Ivanovic",
+	"objekat": "SC Vracar",
+	"sport": "Tenis",
+	"specijalizacija": "Individualni treninzi tenisa za sve uzraste",
+	"cena_po_satu": 3000,
+	"status": "neaktivan",
+	"ocene": [
+		{
+			"kor_ime": "marko",
+			"ocena": 5
+		},
+		{
+			"kor_ime": "jovana",
+			"ocena": 4
+		}
+	],
+	"treninzi": [
+		{
+			"kor_ime": "marko",
+			"teren": "Teniski teren 1",
+			"datum": "2026-06-10",
+			"od": 8,
+			"do": 9,
+			"status": "odrzan"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Teniski teren 1",
+			"datum": "2026-06-24",
+			"od": 8,
+			"do": 9,
+			"status": "odrzan"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Teniski teren 2",
+			"datum": "2026-07-03",
+			"od": 10,
+			"do": 11,
+			"status": "odrzan"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Teniski teren 1",
+			"datum": "2026-07-21",
+			"od": 8,
+			"do": 9,
+			"status": "zakazan"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Teniski teren 1",
+			"datum": "2026-07-25",
+			"od": 8,
+			"do": 9,
+			"status": "zakazan"
+		}
+	]
+},
+{
+	"_id": {
+		"$oid": "6a5e744b1a7ed1dae5533e52"
+	},
+	"ime": "Luka",
+	"prezime": "Simic",
+	"objekat": "Padel Arena",
+	"sport": "Padel",
+	"specijalizacija": "Skola padela za pocetnike",
+	"cena_po_satu": 3500,
+	"status": "aktivan",
+	"ocene": [
+		{
+			"kor_ime": "petar",
+			"ocena": 4
+		}
+	],
+	"treninzi": [
+		{
+			"kor_ime": "petar",
+			"teren": "Padel Hala",
+			"datum": "2026-06-30",
+			"od": 14,
+			"do": 15,
+			"status": "odrzan"
+		},
+		{
+			"kor_ime": "petar",
+			"teren": "Padel 1",
+			"datum": "2026-07-18",
+			"od": 16,
+			"do": 17,
+			"status": "nedolazak"
+		}
+	]
+}]
+

@@ -1,0 +1,93 @@
+[{
+	"_id": {
+		"$oid": "6a5e744b5d05922f8b6574c1"
+	},
+	"autor": "ana",
+	"sport": "Tenis",
+	"grad": "Novi Sad",
+	"datum": "2026-07-26",
+	"od": 10,
+	"do": 12,
+	"broj_igraca": 1,
+	"status": "aktivan",
+	"prijave": [
+		{
+			"kor_ime": "jovana",
+			"status": "na cekanju",
+			"_id": {
+				"$oid": "6a5e7d11df3ac5f3ec5c30f4"
+			}
+		}
+	],
+	"__v": 1
+},
+{
+	"_id": {
+		"$oid": "6a5e744b5d05922f8b6574c2"
+	},
+	"autor": "petar",
+	"sport": "Kosarka",
+	"grad": "Beograd",
+	"datum": "2026-07-13",
+	"od": 19,
+	"do": 21,
+	"broj_igraca": 2,
+	"status": "zatvoren",
+	"prijave": [
+		{
+			"kor_ime": "marko",
+			"status": "prihvacena"
+		},
+		{
+			"kor_ime": "jovana",
+			"status": "prihvacena"
+		}
+	]
+},
+{
+	"_id": {
+		"$oid": "6a5e744b5d05922f8b6574c3"
+	},
+	"autor": "marko",
+	"sport": "Fudbal",
+	"grad": "Beograd",
+	"datum": "2026-07-29",
+	"od": 18,
+	"do": 20,
+	"broj_igraca": 3,
+	"status": "aktivan",
+	"prijave": [
+		{
+			"kor_ime": "petar",
+			"status": "prihvacena"
+		},
+		{
+			"kor_ime": "jovana",
+			"status": "na cekanju"
+		}
+	]
+},
+{
+	"_id": {
+		"$oid": "6a5e7d1fdf3ac5f3ec5c30fa"
+	},
+	"autor": "jovana",
+	"sport": "Odbojka",
+	"grad": "Valjevo",
+	"datum": "2026-07-16",
+	"od": 18,
+	"do": 19,
+	"broj_igraca": 1,
+	"status": "zatvoren",
+	"prijave": [
+		{
+			"kor_ime": "ana",
+			"status": "prihvacena",
+			"_id": {
+				"$oid": "6a63afbfdcacbdc287332774"
+			}
+		}
+	],
+	"__v": 1
+}]
+

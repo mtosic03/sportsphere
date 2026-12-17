@@ -1,0 +1,725 @@
+[{
+	"_id": {
+		"$oid": "6a5e744bc07f9d71c011bb0a"
+	},
+	"naziv": "Vracar Padel Klub",
+	"grad": "Beograd",
+	"adresa": "Sumatovacka 45",
+	"opis": "Novi padel klub na Vracaru, u okviru iste firme kao SC Vracar. Ceka odobrenje administratora.",
+	"maticni_broj": "12345678",
+	"cena_po_satu": 2200,
+	"radno_od": 9,
+	"radno_do": 22,
+	"broj_kaznenih": 2,
+	"sportovi": [
+		"Padel"
+	],
+	"status": "na cekanju",
+	"lat": 44.7935,
+	"lng": 20.4812,
+	"galerija": [
+		"uploads/objekat_default.jpg"
+	],
+	"tereni": [
+		{
+			"naziv": "Padel teren 1",
+			"tip": "otvoreni",
+			"kapacitet": 4,
+			"sport": "Padel",
+			"opis_opreme": "Vestacka trava, staklene stranice"
+		},
+		{
+			"naziv": "Padel teren 2",
+			"tip": "zatvoreni",
+			"kapacitet": 4,
+			"sport": "Padel",
+			"opis_opreme": "Zatvoreni teren, klimatizacija"
+		}
+	],
+	"rezervacije": [],
+	"komentari": [],
+	"reakcije": [],
+	"promocije": [],
+	"blokirani": []
+},
+{
+	"_id": {
+		"$oid": "6a5e744bc07f9d71c011bb0b"
+	},
+	"naziv": "Olimp",
+	"grad": "Nis",
+	"adresa": "Vozdova 12",
+	"opis": "Sportski centar Olimp u Nisu raspolaze fudbalskim terenom, malom salom i velikom dvoranom za timske sportove. Pogodan za treninge klubova i rekreaciju.",
+	"maticni_broj": "45678901",
+	"cena_po_satu": 1500,
+	"radno_od": 8,
+	"radno_do": 21,
+	"broj_kaznenih": 2,
+	"sportovi": [
+		"Fudbal",
+		"Rukomet",
+		"Odbojka"
+	],
+	"status": "aktivan",
+	"lat": 43.3209,
+	"lng": 21.8958,
+	"galerija": [
+		"uploads/olimp1.jpg",
+		"uploads/olimp2.jpg",
+		"uploads/olimp3.jpg"
+	],
+	"tereni": [
+		{
+			"naziv": "Fudbalski teren",
+			"tip": "otvoreni",
+			"kapacitet": 14,
+			"sport": "Fudbal",
+			"opis_opreme": "Vestacka trava, golovi, reflektori"
+		},
+		{
+			"naziv": "Mala sala",
+			"tip": "zatvoreni",
+			"kapacitet": 8,
+			"sport": "Odbojka",
+			"opis_opreme": "Parket, odbojkaska mreza"
+		},
+		{
+			"naziv": "Velika dvorana",
+			"tip": "dvorana",
+			"kapacitet": 16,
+			"sport": "Rukomet",
+			"opis_opreme": "Rukometni golovi, tribine za 200 gledalaca, semafor"
+		}
+	],
+	"rezervacije": [
+		{
+			"kor_ime": "jovana",
+			"teren": "Fudbalski teren",
+			"sport": "Fudbal",
+			"datum": "2026-07-08",
+			"od": 17,
+			"do": 18,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "nikola",
+			"teren": "Fudbalski teren",
+			"sport": "Fudbal",
+			"datum": "2026-07-22",
+			"od": 18,
+			"do": 19,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Fudbalski teren",
+			"sport": "Fudbal",
+			"datum": "2026-07-25",
+			"od": 18,
+			"do": 19,
+			"status": "na cekanju",
+			"_id": {
+				"$oid": "6a63aff2dcacbdc2873329db"
+			}
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Fudbalski teren",
+			"sport": "Fudbal",
+			"datum": "2026-07-26",
+			"od": 18,
+			"do": 19,
+			"status": "na cekanju"
+		}
+	],
+	"komentari": [],
+	"reakcije": [
+		{
+			"kor_ime": "jovana",
+			"tip": "dislajk"
+		}
+	],
+	"promocije": [],
+	"blokirani": [],
+	"__v": 1
+},
+{
+	"_id": {
+		"$oid": "6a5e744bc07f9d71c011bb0c"
+	},
+	"naziv": "Sportski centar Tas",
+	"grad": "Beograd",
+	"adresa": "Ilije Garasanina 26",
+	"opis": "Sportski centar Tas nudi kosarkaske terene i modernu halu u samom centru grada. Idealan za rekreativce i klubove, sa mogucnoscu rezervacije termina do 22h.",
+	"maticni_broj": "23456789",
+	"cena_po_satu": 1800,
+	"radno_od": 9,
+	"radno_do": 22,
+	"broj_kaznenih": 3,
+	"sportovi": [
+		"Kosarka",
+		"Rukomet"
+	],
+	"status": "aktivan",
+	"lat": 44.8073,
+	"lng": 20.4785,
+	"galerija": [
+		"uploads/tas1.jpg",
+		"uploads/tas2.jpg",
+		"uploads/tas3.jpg"
+	],
+	"tereni": [
+		{
+			"naziv": "Kosarkaski teren",
+			"tip": "otvoreni",
+			"kapacitet": 10,
+			"sport": "Kosarka",
+			"opis_opreme": "Beton, dva kosa, nocno osvetljenje"
+		},
+		{
+			"naziv": "Hala Tas",
+			"tip": "zatvoreni",
+			"kapacitet": 10,
+			"sport": "Kosarka",
+			"opis_opreme": "Parket, profesionalni kosevi, semafor"
+		},
+		{
+			"naziv": "Dvorana Tas",
+			"tip": "dvorana",
+			"kapacitet": 14,
+			"sport": "Rukomet",
+			"opis_opreme": "Rukometni golovi, parket, tribine"
+		}
+	],
+	"rezervacije": [
+		{
+			"kor_ime": "marko",
+			"teren": "Hala Tas",
+			"sport": "Kosarka",
+			"datum": "2026-07-10",
+			"od": 20,
+			"do": 21,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "ana",
+			"teren": "Kosarkaski teren",
+			"sport": "Kosarka",
+			"datum": "2026-07-21",
+			"od": 17,
+			"do": 18,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "petar",
+			"teren": "Dvorana Tas",
+			"sport": "Rukomet",
+			"datum": "2026-07-15",
+			"od": 18,
+			"do": 19,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "ana",
+			"teren": "Kosarkaski teren",
+			"sport": "Kosarka",
+			"datum": "2026-07-25",
+			"od": 17,
+			"do": 18,
+			"status": "na cekanju"
+		}
+	],
+	"komentari": [
+		{
+			"kor_ime": "marko",
+			"tekst": "Hala je odlicna, parket kao nov.",
+			"datum": "2026-07-11"
+		},
+		{
+			"kor_ime": "petar",
+			"tekst": "Dvorana super za rukomet, preporuka.",
+			"datum": "2026-07-16"
+		}
+	],
+	"reakcije": [
+		{
+			"kor_ime": "marko",
+			"tip": "lajk"
+		},
+		{
+			"kor_ime": "petar",
+			"tip": "lajk"
+		}
+	],
+	"promocije": [
+		{
+			"naziv": "Jutarnji termini",
+			"od": "2026-07-16",
+			"do": "2026-08-15",
+			"procenat": 0,
+			"fiksno": 500,
+			"sport": "Kosarka"
+		}
+	],
+	"blokirani": []
+},
+{
+	"_id": {
+		"$oid": "6a5e744bc07f9d71c011bb0d"
+	},
+	"naziv": "Padel Arena",
+	"grad": "Novi Sad",
+	"adresa": "Bulevar oslobodjenja 55",
+	"opis": "Prvi specijalizovani padel centar u Novom Sadu. Tri profesionalna terena, iznajmljivanje reketa i skola padela za pocetnike.",
+	"maticni_broj": "34567890",
+	"cena_po_satu": 2500,
+	"radno_od": 8,
+	"radno_do": 23,
+	"broj_kaznenih": 2,
+	"sportovi": [
+		"Padel",
+		"Tenis"
+	],
+	"status": "aktivan",
+	"lat": 45.2517,
+	"lng": 19.8369,
+	"galerija": [
+		"uploads/padel1.jpg",
+		"uploads/padel2.jpg",
+		"uploads/padel3.jpg"
+	],
+	"tereni": [
+		{
+			"naziv": "Padel 1",
+			"tip": "otvoreni",
+			"kapacitet": 4,
+			"sport": "Padel",
+			"opis_opreme": "Vestacka trava, staklene stranice, osvetljenje"
+		},
+		{
+			"naziv": "Padel 2",
+			"tip": "otvoreni",
+			"kapacitet": 4,
+			"sport": "Padel",
+			"opis_opreme": "Vestacka trava, staklene stranice"
+		},
+		{
+			"naziv": "Padel Hala",
+			"tip": "zatvoreni",
+			"kapacitet": 4,
+			"sport": "Padel",
+			"opis_opreme": "Zatvoreni teren sa klimatizacijom, profesionalna podloga"
+		}
+	],
+	"rezervacije": [
+		{
+			"kor_ime": "ana",
+			"teren": "Padel 1",
+			"sport": "Padel",
+			"datum": "2026-06-11",
+			"od": 11,
+			"do": 12,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "petar",
+			"teren": "Padel Hala",
+			"sport": "Padel",
+			"datum": "2026-07-22",
+			"od": 9,
+			"do": 11,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "ana",
+			"teren": "Padel 2",
+			"sport": "Padel",
+			"datum": "2026-07-24",
+			"od": 19,
+			"do": 20,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Padel 2",
+			"sport": "Padel",
+			"datum": "2026-07-24",
+			"od": 21,
+			"do": 22,
+			"status": "na cekanju",
+			"_id": {
+				"$oid": "6a63adb5dcacbdc2873324a8"
+			}
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Padel 1",
+			"sport": "Padel",
+			"datum": "2026-07-24",
+			"od": 21,
+			"do": 22,
+			"status": "na cekanju",
+			"_id": {
+				"$oid": "6a63adf1dcacbdc2873324e2"
+			}
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Padel Hala",
+			"sport": "Padel",
+			"datum": "2026-07-24",
+			"od": 22,
+			"do": 23,
+			"status": "na cekanju",
+			"_id": {
+				"$oid": "6a63adf5dcacbdc287332504"
+			}
+		},
+		{
+			"kor_ime": "petar",
+			"teren": "Padel Hala",
+			"sport": "Padel",
+			"datum": "2026-07-26",
+			"od": 9,
+			"do": 11,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "ana",
+			"teren": "Padel 2",
+			"sport": "Padel",
+			"datum": "2026-07-28",
+			"od": 19,
+			"do": 20,
+			"status": "na cekanju"
+		}
+	],
+	"komentari": [
+		{
+			"kor_ime": "ana",
+			"tekst": "Konacno pravi padel u Novom Sadu!",
+			"datum": "2026-06-12"
+		}
+	],
+	"reakcije": [
+		{
+			"kor_ime": "ana",
+			"tip": "lajk"
+		}
+	],
+	"promocije": [
+		{
+			"naziv": "Padel vikend",
+			"od": "2026-07-19",
+			"do": "2026-07-29",
+			"procenat": 15,
+			"fiksno": 0,
+			"sport": "Padel"
+		}
+	],
+	"blokirani": [],
+	"__v": 3
+},
+{
+	"_id": {
+		"$oid": "6a5e744bc07f9d71c011bb0e"
+	},
+	"naziv": "SC Vracar",
+	"grad": "Beograd",
+	"adresa": "Bulevar kralja Aleksandra 100",
+	"opis": "Sportski centar Vracar je moderan kompleks u centru Beograda sa otvorenim i zatvorenim terenima za fudbal, kosarku i tenis. U okviru centra nalaze se svlacionice, parking i kafic. Tereni se redovno odrzavaju, a hale imaju klimatizaciju i profesionalnu rasvetu.",
+	"maticni_broj": "12345678",
+	"cena_po_satu": 2000,
+	"radno_od": 8,
+	"radno_do": 22,
+	"broj_kaznenih": 2,
+	"sportovi": [
+		"Fudbal",
+		"Kosarka",
+		"Tenis",
+		"Odbojka"
+	],
+	"status": "aktivan",
+	"lat": 44.7991,
+	"lng": 20.4756,
+	"galerija": [
+		"uploads/vracar1.jpg",
+		"uploads/vracar2.jpg",
+		"uploads/vracar3.jpg"
+	],
+	"tereni": [
+		{
+			"naziv": "Veliki teren",
+			"tip": "otvoreni",
+			"kapacitet": 22,
+			"sport": "Fudbal",
+			"opis_opreme": "Prirodna trava, dva gola sa mrezama, reflektori za nocne termine"
+		},
+		{
+			"naziv": "Teniski teren 1",
+			"tip": "otvoreni",
+			"kapacitet": 4,
+			"sport": "Tenis",
+			"opis_opreme": "Sljaka, mreza, osvetljenje"
+		},
+		{
+			"naziv": "Teniski teren 2",
+			"tip": "otvoreni",
+			"kapacitet": 4,
+			"sport": "Tenis",
+			"opis_opreme": "Tvrda podloga, mreza"
+		},
+		{
+			"naziv": "Hala 1",
+			"tip": "zatvoreni",
+			"kapacitet": 10,
+			"sport": "Kosarka",
+			"opis_opreme": "Parket, dva kosa, semafor, klimatizovana hala"
+		},
+		{
+			"naziv": "Dvorana A",
+			"tip": "dvorana",
+			"kapacitet": 12,
+			"sport": "Odbojka",
+			"opis_opreme": "Parket, odbojkaska mreza, tribine za 50 gledalaca"
+		}
+	],
+	"rezervacije": [
+		{
+			"kor_ime": "marko",
+			"teren": "Teniski teren 1",
+			"sport": "Tenis",
+			"datum": "2026-03-14",
+			"od": 10,
+			"do": 11,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Veliki teren",
+			"sport": "Fudbal",
+			"datum": "2026-04-10",
+			"od": 18,
+			"do": 20,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Hala 1",
+			"sport": "Kosarka",
+			"datum": "2026-05-12",
+			"od": 19,
+			"do": 20,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Teniski teren 2",
+			"sport": "Tenis",
+			"datum": "2026-06-05",
+			"od": 9,
+			"do": 10,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Veliki teren",
+			"sport": "Fudbal",
+			"datum": "2026-07-05",
+			"od": 20,
+			"do": 21,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Teniski teren 1",
+			"sport": "Tenis",
+			"datum": "2026-07-21",
+			"od": 18,
+			"do": 19,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Hala 1",
+			"sport": "Kosarka",
+			"datum": "2026-07-23",
+			"od": 18,
+			"do": 19,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Hala 1",
+			"sport": "Kosarka",
+			"datum": "2026-06-20",
+			"od": 17,
+			"do": 18,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Dvorana A",
+			"sport": "Odbojka",
+			"datum": "2026-07-02",
+			"od": 18,
+			"do": 19,
+			"status": "nedolazak"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Hala 1",
+			"sport": "Kosarka",
+			"datum": "2026-07-25",
+			"od": 16,
+			"do": 17,
+			"status": "dosao"
+		},
+		{
+			"kor_ime": "nikola",
+			"teren": "Veliki teren",
+			"sport": "Fudbal",
+			"datum": "2026-06-15",
+			"od": 19,
+			"do": 20,
+			"status": "nedolazak"
+		},
+		{
+			"kor_ime": "nikola",
+			"teren": "Veliki teren",
+			"sport": "Fudbal",
+			"datum": "2026-07-01",
+			"od": 19,
+			"do": 20,
+			"status": "nedolazak"
+		},
+		{
+			"kor_ime": "petar",
+			"teren": "Dvorana A",
+			"sport": "Odbojka",
+			"datum": "2026-07-23",
+			"od": 17,
+			"do": 18,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "ana",
+			"teren": "Hala 1",
+			"sport": "Kosarka",
+			"datum": "2026-07-25",
+			"od": 10,
+			"do": 12,
+			"status": "dosao",
+			"_id": {
+				"$oid": "6a5e791cdf3ac5f3ec5c0c25"
+			}
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Veliki teren",
+			"sport": "Fudbal",
+			"datum": "2026-07-25",
+			"od": 9,
+			"do": 10,
+			"status": "na cekanju",
+			"_id": {
+				"$oid": "6a5e7beddf3ac5f3ec5c2c1c"
+			}
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Teniski teren 1",
+			"sport": "Tenis",
+			"datum": "2026-07-25",
+			"od": 15,
+			"do": 16,
+			"status": "otkazana",
+			"_id": {
+				"$oid": "6a5e7d05df3ac5f3ec5c308c"
+			}
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Teniski teren 1",
+			"sport": "Tenis",
+			"datum": "2026-07-25",
+			"od": 18,
+			"do": 19,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "marko",
+			"teren": "Hala 1",
+			"sport": "Kosarka",
+			"datum": "2026-07-27",
+			"od": 20,
+			"do": 21,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "jovana",
+			"teren": "Hala 1",
+			"sport": "Kosarka",
+			"datum": "2026-07-25",
+			"od": 12,
+			"do": 13,
+			"status": "na cekanju"
+		},
+		{
+			"kor_ime": "petar",
+			"teren": "Dvorana A",
+			"sport": "Odbojka",
+			"datum": "2026-07-26",
+			"od": 17,
+			"do": 18,
+			"status": "na cekanju"
+		}
+	],
+	"komentari": [
+		{
+			"kor_ime": "marko",
+			"tekst": "Odlicni tereni, sve preporuke!",
+			"datum": "2026-06-06"
+		},
+		{
+			"kor_ime": "marko",
+			"tekst": "Hala je klimatizovana, super za letnje termine.",
+			"datum": "2026-07-06"
+		},
+		{
+			"kor_ime": "jovana",
+			"tekst": "Dobra organizacija, ljubazno osoblje.",
+			"datum": "2026-06-21"
+		},
+		{
+			"kor_ime": "marko",
+			"tekst": "Teniski tereni su u top stanju.",
+			"datum": "2026-07-17"
+		}
+	],
+	"reakcije": [
+		{
+			"kor_ime": "marko",
+			"tip": "lajk"
+		},
+		{
+			"kor_ime": "jovana",
+			"tip": "lajk"
+		}
+	],
+	"promocije": [
+		{
+			"naziv": "Letnji popust",
+			"od": "2026-07-01",
+			"do": "2026-07-31",
+			"procenat": 20,
+			"fiksno": 0,
+			"sport": "Tenis"
+		}
+	],
+	"blokirani": [
+		"nikola"
+	],
+	"__v": 3
+}]
+

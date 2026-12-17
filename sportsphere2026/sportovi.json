@@ -1,0 +1,44 @@
+[{
+	"_id": {
+		"$oid": "6a5e744b767ca9e69b1dc369"
+	},
+	"naziv": "Odbojka"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b767ca9e69b1dc36a"
+	},
+	"naziv": "Kosarka"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b767ca9e69b1dc36b"
+	},
+	"naziv": "Padel"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b767ca9e69b1dc36c"
+	},
+	"naziv": "Tenis"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b767ca9e69b1dc36d"
+	},
+	"naziv": "Fudbal"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b767ca9e69b1dc36e"
+	},
+	"naziv": "Rukomet"
+},
+{
+	"_id": {
+		"$oid": "6a63a632dcacbdc2873313ad"
+	},
+	"naziv": "Boks",
+	"__v": 0
+}]
+

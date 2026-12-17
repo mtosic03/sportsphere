@@ -1,0 +1,202 @@
+[{
+	"_id": {
+		"$oid": "6a5e744b0bab85fec5b34e41"
+	},
+	"kor_ime": "marko",
+	"datum": "2026-06-15",
+	"stavke": [
+		{
+			"naziv": "Fudbalska lopta",
+			"kolicina": 1,
+			"cena": 2400
+		}
+	],
+	"ukupno": 2400,
+	"status": "preuzeto"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b0bab85fec5b34e42"
+	},
+	"kor_ime": "marko",
+	"datum": "2026-07-18",
+	"stavke": [
+		{
+			"naziv": "Teniski reket",
+			"kolicina": 1,
+			"cena": 12500
+		},
+		{
+			"naziv": "Teniske loptice (3 kom)",
+			"kolicina": 2,
+			"cena": 950
+		}
+	],
+	"ukupno": 14400,
+	"status": "prihvaceno"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b0bab85fec5b34e43"
+	},
+	"kor_ime": "ana",
+	"datum": "2026-05-20",
+	"stavke": [
+		{
+			"naziv": "Odbojkaska lopta",
+			"kolicina": 1,
+			"cena": 2800
+		}
+	],
+	"ukupno": 2800,
+	"status": "otkazano"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b0bab85fec5b34e44"
+	},
+	"kor_ime": "jovana",
+	"datum": "2026-07-10",
+	"stavke": [
+		{
+			"naziv": "Kosarkaska lopta",
+			"kolicina": 1,
+			"cena": 3200
+		}
+	],
+	"ukupno": 3200,
+	"status": "prihvaceno"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b0bab85fec5b34e45"
+	},
+	"kor_ime": "petar",
+	"datum": "2026-07-19",
+	"stavke": [
+		{
+			"naziv": "Kosarkaska lopta",
+			"kolicina": 2,
+			"cena": 3200
+		}
+	],
+	"ukupno": 6400,
+	"status": "prihvaceno"
+},
+{
+	"_id": {
+		"$oid": "6a5e744b0bab85fec5b34e46"
+	},
+	"kor_ime": "ana",
+	"datum": "2026-07-01",
+	"stavke": [
+		{
+			"naziv": "Padel reket",
+			"kolicina": 1,
+			"cena": 15900
+		}
+	],
+	"ukupno": 15900,
+	"status": "preuzeto"
+},
+{
+	"_id": {
+		"$oid": "6a5e7d3adf3ac5f3ec5c315b"
+	},
+	"kor_ime": "jovana",
+	"datum": "2026-07-20",
+	"stavke": [
+		{
+			"naziv": "Kosarkaska lopta",
+			"kolicina": 1,
+			"cena": 3200,
+			"_id": {
+				"$oid": "6a5e7d3adf3ac5f3ec5c315c"
+			}
+		},
+		{
+			"naziv": "Teniske loptice (3 kom)",
+			"kolicina": 1,
+			"cena": 950,
+			"_id": {
+				"$oid": "6a5e7d3adf3ac5f3ec5c315d"
+			}
+		},
+		{
+			"naziv": "Padel reket",
+			"kolicina": 1,
+			"cena": 15900,
+			"_id": {
+				"$oid": "6a5e7d3adf3ac5f3ec5c315e"
+			}
+		}
+	],
+	"ukupno": 20050,
+	"status": "naruceno",
+	"__v": 0
+},
+{
+	"_id": {
+		"$oid": "6a63b065dcacbdc287332ab8"
+	},
+	"kor_ime": "jovana",
+	"datum": "2026-07-24",
+	"stavke": [
+		{
+			"naziv": "Kosarkaska lopta",
+			"kolicina": 1,
+			"cena": 3200,
+			"_id": {
+				"$oid": "6a63b065dcacbdc287332ab9"
+			}
+		}
+	],
+	"ukupno": 3200,
+	"status": "prihvaceno",
+	"__v": 0
+},
+{
+	"_id": {
+		"$oid": "6a63b06ddcacbdc287332abe"
+	},
+	"kor_ime": "jovana",
+	"datum": "2026-07-24",
+	"stavke": [
+		{
+			"naziv": "Odbojkaska lopta",
+			"kolicina": 1,
+			"cena": 2800,
+			"_id": {
+				"$oid": "6a63b06ddcacbdc287332abf"
+			}
+		},
+		{
+			"naziv": "Kosarkaska lopta",
+			"kolicina": 1,
+			"cena": 3200,
+			"_id": {
+				"$oid": "6a63b06ddcacbdc287332ac0"
+			}
+		},
+		{
+			"naziv": "Teniske loptice (3 kom)",
+			"kolicina": 1,
+			"cena": 950,
+			"_id": {
+				"$oid": "6a63b06ddcacbdc287332ac1"
+			}
+		},
+		{
+			"naziv": "Kopacke",
+			"kolicina": 1,
+			"cena": 8900,
+			"_id": {
+				"$oid": "6a63b06ddcacbdc287332ac2"
+			}
+		}
+	],
+	"ukupno": 15850,
+	"status": "otkazano",
+	"__v": 0
+}]
+
